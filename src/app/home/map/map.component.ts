@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, OnInit, AfterViewInit } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 
 import { PopUpDataService } from '../../services/pop-up-data.service';
 
@@ -7,7 +7,7 @@ import { PopUpDataService } from '../../services/pop-up-data.service';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.scss']
 })
-export class MapComponent implements OnInit, AfterViewInit {
+export class MapComponent implements AfterViewInit {
 
   @ViewChild('mapContainer', {static: false}) gmap: ElementRef;
   map: google.maps.Map;
@@ -21,9 +21,6 @@ export class MapComponent implements OnInit, AfterViewInit {
   constructor(
     private popUpDataService: PopUpDataService
   ) { }
-
-  ngOnInit(): void {
-  }
 
   ngAfterViewInit(): void {
     this.coordinates = new google.maps.LatLng(this.lat, this.lng);

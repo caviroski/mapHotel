@@ -12,16 +12,17 @@ MapHotel is an Angular application that displays hotel locations around Munich o
 
 ## Technology
 
-- Angular 10
+- Angular 14
 - TypeScript
 - RxJS
 - SCSS
+- ESLint with Angular rules
 - Google Maps JavaScript API
 - Google Places and Directions services
 
 ## Prerequisites
 
-- Node.js 12 or Node.js 14 is recommended for Angular 10
+- Node.js 16.10 or later in the Node 16 line is recommended for Angular CLI 14
 - npm
 - A Google Maps Platform API key
 
@@ -84,6 +85,12 @@ Run unit tests:
 
 ```bash
 npm test
+```
+
+Run lint:
+
+```bash
+npm run lint
 ```
 
 Run end-to-end tests:
