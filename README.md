@@ -1,27 +1,110 @@
 # MapHotel
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.0.3.
+MapHotel is an Angular application that displays hotel locations around Munich on Google Maps. Select a map marker to view the hotel name, photo, estimated distance from the city center, and a booking button.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- Google Maps with a Munich-centered default view
+- Nearby lodging search through the Google Places API
+- Animated hotel markers
+- Hotel details popup
+- Driving-distance lookup through Google Directions API
 
-## Code scaffolding
+## Technology
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 10
+- TypeScript
+- RxJS
+- SCSS
+- Google Maps JavaScript API
+- Google Places and Directions services
+
+## Prerequisites
+
+- Node.js 12 or Node.js 14 is recommended for Angular 10
+- npm
+- A Google Maps Platform API key
+
+Enable these APIs for the key:
+
+- Maps JavaScript API
+- Places API
+- Directions API
+
+For local development, restrict the key to `http://localhost:4200/*` where practical.
+
+## Installation
+
+```bash
+npm install
+```
+
+## Google Maps API Key
+
+Replace `YOUR_GOOGLE_API_KEY` in [src/index.html](/C:/Users/Igor%20Caviroski/workspace/mapHotel/src/index.html):
+
+```html
+<script
+  src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_API_KEY&libraries=places"
+  type="text/javascript">
+</script>
+```
+
+Do not commit a real API key to the repository. Add restrictions and billing controls in Google Cloud Console.
+
+## Development
+
+Start the development server:
+
+```bash
+npm start
+```
+
+Open `http://localhost:4200/`. The application reloads automatically when source files change.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Create a development build:
 
-## Running unit tests
+```bash
+npm run build
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Create an optimized production build:
 
-## Running end-to-end tests
+```bash
+npm run build -- --configuration production
+```
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+Build files are written to `dist/mapHotel/`.
 
-## Further help
+## Tests
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Run unit tests:
+
+```bash
+npm test
+```
+
+Run end-to-end tests:
+
+```bash
+npm run e2e
+```
+
+## Project Structure
+
+```text
+src/
+  app/
+    home/
+      map/             # Google Maps and marker logic
+      popup/           # Selected hotel details
+    services/          # Marker, hotel, image, and distance state
+  assets/              # Application icons and images
+  environments/        # Environment-specific configuration
+```
+
+## Notes
+
+The hotel search currently uses fixed coordinates and displays up to three lodging markers. Google Places search results determine the available hotel names and photographs.
