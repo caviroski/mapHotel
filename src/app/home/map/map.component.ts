@@ -3,9 +3,10 @@ import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { PopUpDataService } from '../../services/pop-up-data.service';
 
 @Component({
-  selector: 'app-map',
-  templateUrl: './map.component.html',
-  styleUrls: ['./map.component.scss']
+    selector: 'app-map',
+    templateUrl: './map.component.html',
+    styleUrls: ['./map.component.scss'],
+    standalone: false
 })
 export class MapComponent implements AfterViewInit {
 

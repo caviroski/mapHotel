@@ -1,0 +1,202 @@
+{
+  "planHash": "b259bd3308b54268a99f7a432a94b19ba6133010696c3baf1644aa4a69654f39",
+  "phase": "postupgrade",
+  "recordedAtUtc": "2026-12-29T22:08:07.8871311Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 51899,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "angular-production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E map-hotel@0.1.0 build\r\n\u003E ng build\r\n\r\n- Generating browser application bundles (phase: setup)...\r\n\u221A Browser application bundle generation complete.\r\n\u221A Browser application bundle generation complete.\r\n- Copying assets...\r\n\u221A Copying assets complete.\r\n- Generating index html...\r\n\u221A Index html generation complete.\r\n\r\n\u001B[1mInitial chunk files\u001B[22m\u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mvendor.js\u001B[39m          \u001B[2m | \u001B[22m\u001B[2mvendor\u001B[22m       \u001B[2m | \u001B[22m  \u001B[36m2.78 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m       \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m\u001B[36m118.92 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mmain.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m \u001B[36m32.15 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mruntime.js\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mruntime\u001B[22m      \u001B[2m | \u001B[22m  \u001B[36m6.76 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m  \u001B[36m1.25 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                  \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m  \u001B[1m2.94 MB\u001B[22m\r\n\r\nBuild at: 2026-12-29T22:07:46.102Z - Hash: fe7d48d40a6ab886 - Time: 2615ms\r\n",
+        "durationMs": 7518
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E map-hotel@0.1.0 test\r\n\u003E ng test --watch=false --browsers=ChromeHeadless\r\n\r\n- Generating browser application bundles (phase: setup)...\r\n\u221A Browser application bundle generation complete.\r\n\u001B[32m29 12 2026 23:07:53.815:INFO [karma-server]: \u001B[39mKarma v6.4.4 server started at http://localhost:9876/\r\n\u001B[32m29 12 2026 23:07:53.817:INFO [launcher]: \u001B[39mLaunching browsers ChromeHeadless with concurrency unlimited\r\n\u001B[32m29 12 2026 23:07:53.829:INFO [launcher]: \u001B[39mStarting browser ChromeHeadless\r\n\u001B[32m29 12 2026 23:07:54.285:INFO [Chrome Headless 159.0.0.0 (Windows 10)]: \u001B[39mConnected on socket XbDcqhUYy5OBbIQTAAAA with id 80630446\r\nChrome Headless 159.0.0.0 (Windows 10): Executed 0 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 1 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.039 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 2 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.056 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 3 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.061 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 4 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.063 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 5 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.067 secs)\r\n\u001B[1A\u001B[2KERROR: \u001B[36m\u0027NG0304: \u0027app-map\u0027 is not a known element (used in the \u0027HomeComponent\u0027 component template):\r\n1. If \u0027app-map\u0027 is an Angular component, then verify that it is a part of an @NgModule where this component is declared.\r\n2. If \u0027app-map\u0027 is a Web Component then add \u0027CUSTOM_ELEMENTS_SCHEMA\u0027 to the \u0027@NgModule.schemas\u0027 of this component to suppress this message.\u0027\u001B[39m\r\nChrome Headless 159.0.0.0 (Windows 10): Executed 5 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.067 secs)\r\nERROR: \u0027NG0304: \u0027app-map\u0027 is not a known element (used in the \u0027HomeComponent\u0027 component template):\r\n1. If \u0027app-map\u0027 is an Angular component, then verify that it is a part of an @NgModule where this component is declared.\r\n2. If \u0027app-map\u0027 is a Web Component then add \u0027CUSTOM_ELEMENTS_SCHEMA\u0027 to the \u0027@NgModule.schemas\u0027 of this component to suppress this message.\u0027\r\n\u001B[1A\u001B[2KERROR: \u001B[36m\u0027NG0304: \u0027app-popup\u0027 is not a known element (used in the \u0027HomeComponent\u0027 component template):\r\n1. If \u0027app-popup\u0027 is an Angular component, then verify that it is a part of an @NgModule where this component is declared.\r\n2. If \u0027app-popup\u0027 is a Web Component then add \u0027CUSTOM_ELEMENTS_SCHEMA\u0027 to the \u0027@NgModule.schemas\u0027 of this component to suppress this message.\u0027\u001B[39m\r\nChrome Headless 159.0.0.0 (Windows 10): Executed 5 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.067 secs)\r\nERROR: \u0027NG0304: \u0027app-popup\u0027 is not a known element (used in the \u0027HomeComponent\u0027 component template):\r\n1. If \u0027app-popup\u0027 is an Angular component, then verify that it is a part of an @NgModule where this component is declared.\r\n2. If \u0027app-popup\u0027 is a Web Component then add \u0027CUSTOM_ELEMENTS_SCHEMA\u0027 to the \u0027@NgModule.schemas\u0027 of this component to suppress this message.\u0027\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 6 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.072 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 7 of 7\u001B[32m SUCCESS\u001B[39m (0 secs / 0.074 secs)\r\n\u001B[1A\u001B[2KChrome Headless 159.0.0.0 (Windows 10): Executed 7 of 7\u001B[32m SUCCESS\u001B[39m (0.091 secs / 0.074 secs)\r\n\u001B[32mTOTAL: 7 SUCCESS\u001B[39m\r\nTOTAL: 7 SUCCESS\r\n\u221A Browser application bundle generation complete.\r\n\u221A Browser application bundle generation complete.\r\n",
+        "durationMs": 9248,
+        "testResults": {
+          "testFramework": "jasmine",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "lint-passes",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E map-hotel@0.1.0 lint\r\n\u003E ng lint\r\n\r\n\r\nLinting \u0022mapHotel\u0022...\r\n\r\nAll files pass linting.\r\n\r\n",
+        "durationMs": 4661
+      },
+      {
+        "name": "home-page-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n  \u003Cmeta charset=\u0022utf-8\u0022\u003E\n  \u003Ctitle\u003EMapHotel\u003C/title\u003E\n  \u003Cbase href=\u0022/\u0022\u003E\n  \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\n  \u003Clink rel=\u0022icon\u0022 type=\u0022image/x-icon\u0022 href=\u0022favicon.ico\u0022\u003E\n  \u003Cscript src=\u0022https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_API_KEY\u0026amp;libraries=places\u0022 type=\u0022text/javascript\u0022\u003E\u003C/script\u003E\n\u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003C/head\u003E\n\u003Cbody\u003E\n  \u003Capp-root\u003E\u003C/app-root\u003E\n\u003Cscript src=\u0022runtime.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022polyfills.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022styles.js\u0022 defer\u003E\u003C/script\u003E\u003Cscript src=\u0022vendor.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022main.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E map-hotel@0.1.0 start\r\n\u003E ng serve --host 127.0.0.1 --port 4200\r\n\r\n- Generating browser application bundles (phase: setup)...\r\n\u221A Browser application bundle generation complete.\r\n\r\n\u001B[1mInitial chunk files\u001B[22m  \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mvendor.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2mvendor\u001B[22m       \u001B[2m | \u001B[22m  \u001B[36m2.91 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m\u001B[36m241.56 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css, styles.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m\u001B[36m124.56 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mmain.js\u001B[39m              \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m \u001B[36m32.18 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mruntime.js\u001B[39m           \u001B[2m | \u001B[22m\u001B[2mruntime\u001B[22m      \u001B[2m | \u001B[22m  \u001B[36m6.91 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                    \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m  \u001B[1m3.31 MB\u001B[22m\r\n\r\nBuild at: 2026-12-29T22:08:07.804Z - Hash: 06ffdd42ad8cfe00 - Time: 3270ms\r\n\r\n** Angular Live Development Server is listening on 127.0.0.1:4200, open your browser on http://127.0.0.1:4200/ **\r\n\r\n\r\n\u221A Compiled successfully.\r\n",
+        "durationMs": 7793
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "ci",
+          "--cache",
+          "C:\\Users\\Igor Caviroski\\AppData\\Local\\mapHotel-npm-cache"
+        ],
+        "cwd": "C:\\Users\\Igor Caviroski\\workspace\\mapHotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 14748,
+          "Completed": true,
+          "ProcessesObserved": 23,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "angular-production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\Igor Caviroski\\workspace\\mapHotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 17592,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--watch=false",
+          "--browsers=ChromeHeadless"
+        ],
+        "cwd": "C:\\Users\\Igor Caviroski\\workspace\\mapHotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 5500,
+          "Completed": true,
+          "ProcessesObserved": 18,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint-passes",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "C:\\Users\\Igor Caviroski\\workspace\\mapHotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 20864,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-page-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4200"
+        ],
+        "cwd": "C:\\Users\\Igor Caviroski\\workspace\\mapHotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.1",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.21.3",
+        "cleanup": {
+          "RootProcessId": 15384,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

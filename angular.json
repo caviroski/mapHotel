@@ -71,18 +71,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "mapHotel:build"
+            "buildTarget": "mapHotel:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "mapHotel:build:production"
+              "buildTarget": "mapHotel:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "mapHotel:build"
+            "buildTarget": "mapHotel:build"
           }
         },
         "test": {
