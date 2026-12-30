@@ -38,16 +38,23 @@ export class MapComponent implements AfterViewInit {
     this.mapInitializer();
   }
 
-  mapInitializer(): void {
-    this.map = new google.maps.Map(this.gmap.nativeElement, this.mapOptions);
-    this.marker = new google.maps.Marker({
-      position: this.coordinates,
-      map: this.map
+  async mapInitializer(): Promise<void> {
+    const { AdvancedMarkerElement } =
+      await google.maps.importLibrary('marker') as google.maps.MarkerLibrary;
+
+    this.map = new google.maps.Map(this.gmap.nativeElement, {
+      ...this.mapOptions,
+      mapId: 'YOUR_MAP_ID'
     });
-    this.marker.setMap(this.map);
+
     this.places = new google.maps.places.PlacesService(this.map);
+
     for (let i = 0; i < this.popUpDataService.SHOW_NUMBER_HOTELS; i++) {
-      this.search(this.popUpDataService.hotels[i].lat, this.popUpDataService.hotels[i].lng, i);
+      this.search(
+        this.popUpDataService.hotels[i].lat,
+        this.popUpDataService.hotels[i].lng,
+        i
+      );
     }
   }
 
@@ -62,10 +69,10 @@ export class MapComponent implements AfterViewInit {
     this.places.nearbySearch(search, (results: any, status: any) => {
       if (status === google.maps.places.PlacesServiceStatus.OK) {
           const markerIcon = './assets/home.svg';
-          this.popUpDataService.markers[index] = new google.maps.Marker({
+          this.popUpDataService.markers[index] =
+          new google.maps.marker.AdvancedMarkerElement({
             position: results[index].geometry.location,
-            animation: google.maps.Animation.DROP,
-            icon: markerIcon
+            map: this.map
           });
           this.popUpDataService.markers[index].placeResult = results[index];
           google.maps.event.addListener(this.popUpDataService.markers[index], 'click', () => { this.showPopUp(index); });

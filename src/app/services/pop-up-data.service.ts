@@ -2,12 +2,16 @@ import { Injectable } from '@angular/core';
 
 import { Observable, Observer, BehaviorSubject } from 'rxjs';
 
+interface HotelMarker extends google.maps.marker.AdvancedMarkerElement {
+  placeResult?: google.maps.places.PlaceResult;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class PopUpDataService {
 
-  markers = [];
+  markers: HotelMarker[] = [];
   SHOW_NUMBER_HOTELS = 3;
   hotels = [
     {
@@ -23,11 +27,11 @@ export class PopUpDataService {
       lng: 11.5820
     }
   ];
-  directionsObservable: Observable<any>;
+  directionsObservable: Observable<any> = new Observable();
   hotelImage = new BehaviorSubject<string>('');
   hotelName = new BehaviorSubject<string>('');
   isPopUpHidden = true;
-  distanceKm: string;
+  distanceKm: string = '';
 
   constructor() { }
 
