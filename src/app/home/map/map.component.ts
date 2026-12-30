@@ -1,3 +1,4 @@
+/// <reference types="@types/google.maps" />
 import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 
 import { PopUpDataService } from '../../services/pop-up-data.service';
@@ -10,11 +11,11 @@ import { PopUpDataService } from '../../services/pop-up-data.service';
 })
 export class MapComponent implements AfterViewInit {
 
-  @ViewChild('mapContainer', {static: false}) gmap: ElementRef;
-  map: google.maps.Map;
-  marker: google.maps.Marker;
-  coordinates: google.maps.LatLng;
-  mapOptions: google.maps.MapOptions;
+  @ViewChild('mapContainer', {static: false}) gmap!: ElementRef;
+  map!: google.maps.Map;
+  marker!: google.maps.Marker;
+  coordinates!: google.maps.LatLng;
+  mapOptions!: google.maps.MapOptions;
   lat = 48.1351;
   lng = 11.5820;
   places: any;

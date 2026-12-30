@@ -28,6 +28,9 @@
       "app",
       "kebab-case"
     ],
+    "compilerOptions": {
+      "types": ["google.maps"]
+    },
     "eofline": true,
     "import-blacklist": [
       true,
