@@ -1,7 +1,7 @@
-/// <reference types="@types/google.maps" />
 import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 
-import { PopUpDataService } from '../../services/pop-up-data.service';
+import { GoogleMapsLoaderService } from '../../services/google-maps-loader.service';
+import { HotelMarker, PopUpDataService } from '../../services/pop-up-data.service';
 
 @Component({
     selector: 'app-map',
@@ -21,10 +21,18 @@ export class MapComponent implements AfterViewInit {
   places: any;
 
   constructor(
+    private googleMapsLoaderService: GoogleMapsLoaderService,
     private popUpDataService: PopUpDataService
   ) { }
 
   ngAfterViewInit(): void {
+    void this.initializeMap().catch(error => {
+      console.error('Failed to initialize Google Maps.', error);
+    });
+  }
+
+  private async initializeMap(): Promise<void> {
+    await this.googleMapsLoaderService.load();
     this.coordinates = new google.maps.LatLng(this.lat, this.lng);
     this.mapOptions = {
       center: this.coordinates,
@@ -35,12 +43,11 @@ export class MapComponent implements AfterViewInit {
       streetViewControl: false,
       fullscreenControl: false
     };
-    this.mapInitializer();
+    await this.mapInitializer();
   }
 
   async mapInitializer(): Promise<void> {
-    const { AdvancedMarkerElement } =
-      await google.maps.importLibrary('marker') as google.maps.MarkerLibrary;
+    await google.maps.importLibrary('marker');
 
     this.map = new google.maps.Map(this.gmap.nativeElement, {
       ...this.mapOptions,
@@ -63,19 +70,34 @@ export class MapComponent implements AfterViewInit {
     const search = {
       types: ['lodging'],
       location: loc,
-      radius: '5000'
+      radius: 5000
     };
 
     this.places.nearbySearch(search, (results: any, status: any) => {
-      if (status === google.maps.places.PlacesServiceStatus.OK) {
-          const markerIcon = './assets/home.svg';
-          this.popUpDataService.markers[index] =
-          new google.maps.marker.AdvancedMarkerElement({
-            position: results[index].geometry.location,
+      if (status === google.maps.places.PlacesServiceStatus.OK &&
+          results && results.length > 0) {
+          const place = results[index] || results[0];
+          const marker = new google.maps.marker.AdvancedMarkerElement({
+            position: place.geometry?.location || loc,
             map: this.map
-          });
-          this.popUpDataService.markers[index].placeResult = results[index];
-          google.maps.event.addListener(this.popUpDataService.markers[index], 'click', () => { this.showPopUp(index); });
+          }) as HotelMarker;
+
+          marker.setIcon = (iconUrl: string): void => {
+            const icon = document.createElement('img');
+            icon.src = iconUrl;
+            icon.alt = '';
+            icon.style.width = '32px';
+            icon.style.height = '32px';
+            marker.content = icon;
+          };
+          marker.setMap = (map: google.maps.Map | null): void => {
+            marker.map = map;
+          };
+          marker.setIcon('./assets/home.svg');
+          marker.placeResult = place;
+
+          this.popUpDataService.markers[index] = marker;
+          google.maps.event.addListener(marker, 'click', () => { this.showPopUp(index); });
           setTimeout(this.dropMarker(index), index * 100);
       }
     });

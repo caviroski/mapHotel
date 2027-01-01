@@ -10,8 +10,8 @@ import { PopUpDataService } from '../../services/pop-up-data.service';
 })
 export class PopupComponent implements OnInit {
 
-  hotelImageSrc: string;
-  hotelName: string;
+  hotelImageSrc = '';
+  hotelName = '';
 
   constructor(public popUpDataService: PopUpDataService, private changeDetectorRef: ChangeDetectorRef) { }
 

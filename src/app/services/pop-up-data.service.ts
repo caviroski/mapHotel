@@ -2,8 +2,10 @@ import { Injectable } from '@angular/core';
 
 import { Observable, Observer, BehaviorSubject } from 'rxjs';
 
-interface HotelMarker extends google.maps.marker.AdvancedMarkerElement {
+export interface HotelMarker extends google.maps.marker.AdvancedMarkerElement {
   placeResult?: google.maps.places.PlaceResult;
+  setIcon(iconUrl: string): void;
+  setMap(map: google.maps.Map | null): void;
 }
 
 @Injectable({
@@ -36,11 +38,12 @@ export class PopUpDataService {
   constructor() { }
 
   getImageUrl(index: number): void {
-    this.hotelImage.next(this.markers[index].placeResult.photos[0].getUrl({ maxWidth: 300, maxHeight: 200 }));
+    const photo = this.markers[index]?.placeResult?.photos?.[0];
+    this.hotelImage.next(photo?.getUrl({ maxWidth: 300, maxHeight: 200 }) || '');
   }
 
   getHotelName(index: number): void {
-    this.hotelName.next(this.markers[index].placeResult.name);
+    this.hotelName.next(this.markers[index]?.placeResult?.name || '');
   }
 
   setSelectedIcon(index: number): void {
@@ -70,10 +73,14 @@ export class PopUpDataService {
       },
       (response, status) => {
         if (String(status) === 'OK') {
-          const point = response.routes[0].legs[0];
-          observer.next(point.distance.text);
+          const distance = response?.routes[0]?.legs[0]?.distance?.text;
+          if (distance) {
+            observer.next(distance);
+          } else {
+            observer.error(new Error('Directions response did not include a distance.'));
+          }
         } else {
-          console.log('Directions request failed due to ' + status);
+          observer.error(new Error('Directions request failed due to ' + status));
         }
       });
     });
