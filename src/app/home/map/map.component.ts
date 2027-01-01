@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { GoogleMapsLoaderService } from '../../services/google-maps-loader.service';
 import { HotelMarker, PopUpDataService } from '../../services/pop-up-data.service';
@@ -7,6 +7,7 @@ import { HotelMarker, PopUpDataService } from '../../services/pop-up-data.servic
     selector: 'app-map',
     templateUrl: './map.component.html',
     styleUrls: ['./map.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MapComponent implements AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { PopUpDataService } from '../../services/pop-up-data.service';
 
@@ -6,6 +6,7 @@ import { PopUpDataService } from '../../services/pop-up-data.service';
     selector: 'app-popup',
     templateUrl: './popup.component.html',
     styleUrls: ['./popup.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PopupComponent implements OnInit {
