@@ -2,7 +2,12 @@
     <img class="hotel-image" src={{hotelImageSrc}}>
     <div class="details">
         <span class="hotel-name">{{hotelName}}</span>
-        <span class="distance">{{popUpDataService.distanceKm}} from the city center</span>
+        <span class="distance" *ngIf="!popUpDataService.distanceError">
+            {{popUpDataService.distanceKm}} from the city center
+        </span>
+        <span class="distance" *ngIf="popUpDataService.distanceError">
+            {{popUpDataService.distanceError}}
+        </span>
         <span class="price">€99</span>
     </div>
     <div class="button" (click)='book()'>Book</div>

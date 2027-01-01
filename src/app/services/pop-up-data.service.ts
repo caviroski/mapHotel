@@ -28,11 +28,12 @@ export class PopUpDataService {
       lng: 11.5820
     }
   ];
-  directionsObservable: Observable<any> = new Observable();
+  directionsObservable: Observable<string> = new Observable<string>();
   hotelImage = new BehaviorSubject<string>('');
   hotelName = new BehaviorSubject<string>('');
   isPopUpHidden = true;
   distanceKm: string = '';
+  distanceError = '';
 
   constructor() { }
 
@@ -47,12 +48,18 @@ export class PopUpDataService {
 
   setSelectedIcon(index: number): void {
     this.allIconsToDefault();
+    this.distanceKm = '';
+    this.distanceError = '';
     this.getDistanceToCenter(index);
-    this.directionsObservable.subscribe(
-      (response: any) => {
+    this.directionsObservable.subscribe({
+      next: response => {
         this.distanceKm = response;
+      },
+      error: (error: unknown) => {
+        this.distanceError = 'Driving distance unavailable.';
+        console.error('Failed to retrieve driving distance.', error);
       }
-    );
+    });
     const marker = this.markers[index];
     if (marker?.iconElement) {
       marker.iconElement.src = './assets/home-active.svg';
