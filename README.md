@@ -42,7 +42,7 @@ npm install
 
 ## Google Maps API Key
 
-Create the git-ignored `src/environments/environment.local.ts` and set `googleMapsApiKey` there for local development. The default development configuration uses this file. Ensure the key is valid and the Maps JavaScript, Places, and Directions APIs are enabled.
+Create the git-ignored `src/environments/environment.local.ts` and set `googleMapsApiKey` there for local development. The default development configuration uses this file. Ensure the key is valid and the Maps JavaScript, Places, and Routes APIs are enabled.
 
 Billing must also be enabled and linked to the same Google Cloud project as the API key. Enable it in [Google Cloud Console](https://console.cloud.google.com/project/_/billing/enable); Google Maps Platform usage may incur charges.
 

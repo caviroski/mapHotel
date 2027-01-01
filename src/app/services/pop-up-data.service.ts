@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Observable, Observer, BehaviorSubject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 export interface HotelMarker extends google.maps.marker.AdvancedMarkerElement {
   placeResult?: google.maps.places.PlaceResult;
@@ -28,7 +28,6 @@ export class PopUpDataService {
       lng: 11.5820
     }
   ];
-  directionsObservable: Observable<string> = new Observable<string>();
   hotelImage = new BehaviorSubject<string>('');
   hotelName = new BehaviorSubject<string>('');
   isPopUpHidden = true;
@@ -50,15 +49,9 @@ export class PopUpDataService {
     this.allIconsToDefault();
     this.distanceKm = '';
     this.distanceError = '';
-    this.getDistanceToCenter(index);
-    this.directionsObservable.subscribe({
-      next: response => {
-        this.distanceKm = response;
-      },
-      error: (error: unknown) => {
-        this.distanceError = 'Driving distance unavailable.';
-        console.error('Failed to retrieve driving distance.', error);
-      }
+    void this.getDistanceToCenter(index).catch((error: unknown) => {
+      this.distanceError = 'Driving distance unavailable.';
+      console.error('Failed to retrieve driving distance.', error);
     });
     const marker = this.markers[index];
     if (marker?.iconElement) {
@@ -75,27 +68,24 @@ export class PopUpDataService {
     }
   }
 
-  getDistanceToCenter(index: number): void {
-    const directionsService = new google.maps.DirectionsService();
-    this.directionsObservable = Observable.create((observer: Observer<string>) => {
-      directionsService.route({
-        origin: {lat: 48.1351, lng: 11.5820},
-        destination: {lat: this.hotels[index].lat, lng: this.hotels[index].lng},
-        travelMode: google.maps.TravelMode.DRIVING
+  private async getDistanceToCenter(index: number): Promise<void> {
+    const { Route } =
+      await google.maps.importLibrary('routes') as google.maps.RoutesLibrary;
+    const { routes } = await Route.computeRoutes({
+      origin: { lat: 48.1351, lng: 11.5820 },
+      destination: {
+        lat: this.hotels[index].lat,
+        lng: this.hotels[index].lng
       },
-      (response, status) => {
-        if (String(status) === 'OK') {
-          const distance = response?.routes[0]?.legs[0]?.distance?.text;
-          if (distance) {
-            observer.next(distance);
-          } else {
-            observer.error(new Error('Directions response did not include a distance.'));
-          }
-        } else {
-          observer.error(new Error('Directions request failed due to ' + status));
-        }
-      });
+      travelMode: google.maps.TravelMode.DRIVING,
+      fields: ['localizedValues']
     });
+
+    const distance = routes?.[0]?.localizedValues?.distance;
+    if (!distance) {
+      throw new Error('Routes response did not include a distance.');
+    }
+    this.distanceKm = distance;
   }
 
 }
