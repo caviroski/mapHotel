@@ -74,7 +74,7 @@
               ]
             }
           },
-          "defaultConfiguration": ""
+          "defaultConfiguration": "development"
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
@@ -82,10 +82,14 @@
             "buildTarget": "mapHotel:build"
           },
           "configurations": {
+            "development": {
+              "buildTarget": "mapHotel:build:development"
+            },
             "production": {
               "buildTarget": "mapHotel:build:production"
             }
-          }
+          },
+          "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",

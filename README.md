@@ -42,16 +42,11 @@ npm install
 
 ## Google Maps API Key
 
-Replace `YOUR_GOOGLE_API_KEY` in [src/index.html](/C:/Users/Igor%20Caviroski/workspace/mapHotel/src/index.html):
+Create the git-ignored `src/environments/environment.local.ts` and set `googleMapsApiKey` there for local development. The default development configuration uses this file. Ensure the key is valid and the Maps JavaScript, Places, and Directions APIs are enabled.
 
-```html
-<script
-  src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_API_KEY&libraries=places"
-  type="text/javascript">
-</script>
-```
+Billing must also be enabled and linked to the same Google Cloud project as the API key. Enable it in [Google Cloud Console](https://console.cloud.google.com/project/_/billing/enable); Google Maps Platform usage may incur charges.
 
-Do not commit a real API key to the repository. Add restrictions and billing controls in Google Cloud Console.
+Configure a production key separately in `src/environments/environment.prod.ts` before a production build. Do not commit real API keys to the repository. Restrict keys and configure billing controls in Google Cloud Console.
 
 ## Development
 
@@ -68,7 +63,7 @@ Open `http://localhost:4200/`. The application reloads automatically when source
 Create a development build:
 
 ```bash
-npm run build
+npm run build -- --configuration development
 ```
 
 Create an optimized production build:
