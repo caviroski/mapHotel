@@ -1,6 +1,12 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 
+declare global {
+  interface Window {
+    googleMapsApiReady?: () => void;
+  }
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -21,18 +27,22 @@ export class GoogleMapsLoaderService {
       script.id = 'google-maps-script';
       script.src = 'https://maps.googleapis.com/maps/api/js?key=' +
         encodeURIComponent(environment.googleMapsApiKey) +
-        '&libraries=places';
+        '&libraries=places&loading=async&callback=googleMapsApiReady';
       script.async = true;
       script.defer = true;
-      script.addEventListener('load', () => {
-        if (typeof google !== 'undefined' && google.maps) {
+      window.googleMapsApiReady = () => {
+        delete window.googleMapsApiReady;
+        if (typeof google !== 'undefined' &&
+            typeof google.maps.importLibrary === 'function') {
           resolve();
         } else {
           this.loadPromise = null;
+          script.remove();
           reject(new Error('Google Maps API did not initialize after the script loaded.'));
         }
-      }, { once: true });
+      };
       script.addEventListener('error', () => {
+        delete window.googleMapsApiReady;
         this.loadPromise = null;
         script.remove();
         reject(new Error('Failed to load the Google Maps API script.'));

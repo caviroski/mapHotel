@@ -13,8 +13,7 @@ export class MapComponent implements AfterViewInit {
 
   @ViewChild('mapContainer', {static: false}) gmap!: ElementRef;
   map!: google.maps.Map;
-  marker!: google.maps.Marker;
-  coordinates!: google.maps.LatLng;
+  coordinates!: google.maps.LatLngLiteral;
   mapOptions!: google.maps.MapOptions;
   lat = 48.1351;
   lng = 11.5820;
@@ -33,7 +32,7 @@ export class MapComponent implements AfterViewInit {
 
   private async initializeMap(): Promise<void> {
     await this.googleMapsLoaderService.load();
-    this.coordinates = new google.maps.LatLng(this.lat, this.lng);
+    this.coordinates = { lat: this.lat, lng: this.lng };
     this.mapOptions = {
       center: this.coordinates,
       zoom: 10,
@@ -47,9 +46,11 @@ export class MapComponent implements AfterViewInit {
   }
 
   async mapInitializer(): Promise<void> {
+    const { Map } =
+      await google.maps.importLibrary('maps') as google.maps.MapsLibrary;
     await google.maps.importLibrary('marker');
 
-    this.map = new google.maps.Map(this.gmap.nativeElement, {
+    this.map = new Map(this.gmap.nativeElement, {
       ...this.mapOptions,
       mapId: 'YOUR_MAP_ID'
     });
@@ -66,7 +67,7 @@ export class MapComponent implements AfterViewInit {
   }
 
   search(lat: number, lng: number, index: number): void {
-    const loc = new google.maps.LatLng(lat, lng);
+    const loc: google.maps.LatLngLiteral = { lat, lng };
     const search = {
       types: ['lodging'],
       location: loc,
