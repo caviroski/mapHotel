@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 export interface HotelMarker extends google.maps.marker.AdvancedMarkerElement {
-  placeResult?: google.maps.places.PlaceResult;
+  place?: google.maps.places.Place;
   iconElement?: HTMLImageElement;
 }
 
@@ -37,12 +37,12 @@ export class PopUpDataService {
   constructor() { }
 
   getImageUrl(index: number): void {
-    const photo = this.markers[index]?.placeResult?.photos?.[0];
-    this.hotelImage.next(photo?.getUrl({ maxWidth: 300, maxHeight: 200 }) || '');
+    const photo = this.markers[index]?.place?.photos?.[0];
+    this.hotelImage.next(photo?.getURI({ maxWidth: 300, maxHeight: 200 }) || '');
   }
 
   getHotelName(index: number): void {
-    this.hotelName.next(this.markers[index]?.placeResult?.name || '');
+    this.hotelName.next(this.markers[index]?.place?.displayName || '');
   }
 
   setSelectedIcon(index: number): void {

@@ -27,7 +27,7 @@ export class GoogleMapsLoaderService {
       script.id = 'google-maps-script';
       script.src = 'https://maps.googleapis.com/maps/api/js?key=' +
         encodeURIComponent(environment.googleMapsApiKey) +
-        '&libraries=places&loading=async&callback=googleMapsApiReady';
+        '&loading=async&callback=googleMapsApiReady';
       script.async = true;
       script.defer = true;
       window.googleMapsApiReady = () => {

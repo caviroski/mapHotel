@@ -17,7 +17,7 @@ export class MapComponent implements AfterViewInit {
   mapOptions!: google.maps.MapOptions;
   lat = 48.1351;
   lng = 11.5820;
-  places: any;
+  private placeApi!: typeof google.maps.places.Place;
 
   constructor(
     private googleMapsLoaderService: GoogleMapsLoaderService,
@@ -48,6 +48,8 @@ export class MapComponent implements AfterViewInit {
   async mapInitializer(): Promise<void> {
     const { Map } =
       await google.maps.importLibrary('maps') as google.maps.MapsLibrary;
+    const { Place } =
+      await google.maps.importLibrary('places') as google.maps.PlacesLibrary;
     await google.maps.importLibrary('marker');
 
     this.map = new Map(this.gmap.nativeElement, {
@@ -55,46 +57,50 @@ export class MapComponent implements AfterViewInit {
       mapId: 'YOUR_MAP_ID'
     });
 
-    this.places = new google.maps.places.PlacesService(this.map);
+    this.placeApi = Place;
 
     for (let i = 0; i < this.popUpDataService.SHOW_NUMBER_HOTELS; i++) {
-      this.search(
+      void this.search(
         this.popUpDataService.hotels[i].lat,
         this.popUpDataService.hotels[i].lng,
         i
-      );
+      ).catch(error => {
+        console.error(`Failed to search for nearby lodging at hotel ${i + 1}.`, error);
+      });
     }
   }
 
-  search(lat: number, lng: number, index: number): void {
+  private async search(lat: number, lng: number, index: number): Promise<void> {
     const loc: google.maps.LatLngLiteral = { lat, lng };
-    const search = {
-      types: ['lodging'],
-      location: loc,
-      radius: 5000
-    };
-
-    this.places.nearbySearch(search, (results: any, status: any) => {
-      if (status === google.maps.places.PlacesServiceStatus.OK &&
-          results && results.length > 0) {
-          const place = results[index] || results[0];
-          const icon = document.createElement('img');
-          icon.src = './assets/home.svg';
-          icon.alt = '';
-          icon.style.width = '32px';
-          icon.style.height = '32px';
-          const marker = new google.maps.marker.AdvancedMarkerElement({
-            position: place.geometry?.location || loc,
-            content: icon
-          }) as HotelMarker;
-          marker.iconElement = icon;
-          marker.placeResult = place;
-
-          this.popUpDataService.markers[index] = marker;
-          google.maps.event.addListener(marker, 'click', () => { this.showPopUp(index); });
-          setTimeout(() => this.dropMarker(index), index * 100);
+    const { places } = await this.placeApi.searchNearby({
+      fields: ['displayName', 'location', 'photos'],
+      includedTypes: ['lodging'],
+      locationRestriction: {
+        center: loc,
+        radius: 5000
       }
     });
+
+    if (places.length === 0) {
+      return;
+    }
+
+    const place = places[index] || places[0];
+    const icon = document.createElement('img');
+    icon.src = './assets/home.svg';
+    icon.alt = '';
+    icon.style.width = '32px';
+    icon.style.height = '32px';
+    const marker = new google.maps.marker.AdvancedMarkerElement({
+      position: place.location || loc,
+      content: icon
+    }) as HotelMarker;
+    marker.iconElement = icon;
+    marker.place = place;
+
+    this.popUpDataService.markers[index] = marker;
+    google.maps.event.addListener(marker, 'click', () => { this.showPopUp(index); });
+    setTimeout(() => this.dropMarker(index), index * 100);
   }
 
   dropMarker(i: number): void {
