@@ -77,36 +77,30 @@ export class MapComponent implements AfterViewInit {
       if (status === google.maps.places.PlacesServiceStatus.OK &&
           results && results.length > 0) {
           const place = results[index] || results[0];
+          const icon = document.createElement('img');
+          icon.src = './assets/home.svg';
+          icon.alt = '';
+          icon.style.width = '32px';
+          icon.style.height = '32px';
           const marker = new google.maps.marker.AdvancedMarkerElement({
             position: place.geometry?.location || loc,
-            map: this.map
+            content: icon
           }) as HotelMarker;
-
-          marker.setIcon = (iconUrl: string): void => {
-            const icon = document.createElement('img');
-            icon.src = iconUrl;
-            icon.alt = '';
-            icon.style.width = '32px';
-            icon.style.height = '32px';
-            marker.content = icon;
-          };
-          marker.setMap = (map: google.maps.Map | null): void => {
-            marker.map = map;
-          };
-          marker.setIcon('./assets/home.svg');
+          marker.iconElement = icon;
           marker.placeResult = place;
 
           this.popUpDataService.markers[index] = marker;
           google.maps.event.addListener(marker, 'click', () => { this.showPopUp(index); });
-          setTimeout(this.dropMarker(index), index * 100);
+          setTimeout(() => this.dropMarker(index), index * 100);
       }
     });
   }
 
-  dropMarker(i: number): any {
-    return () => {
-      this.popUpDataService.markers[i].setMap(this.map);
-    };
+  dropMarker(i: number): void {
+    const marker = this.popUpDataService.markers[i];
+    if (marker) {
+      marker.map = this.map;
+    }
   }
 
   showPopUp(index: any): any {

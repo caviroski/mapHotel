@@ -4,8 +4,7 @@ import { Observable, Observer, BehaviorSubject } from 'rxjs';
 
 export interface HotelMarker extends google.maps.marker.AdvancedMarkerElement {
   placeResult?: google.maps.places.PlaceResult;
-  setIcon(iconUrl: string): void;
-  setMap(map: google.maps.Map | null): void;
+  iconElement?: HTMLImageElement;
 }
 
 @Injectable({
@@ -54,12 +53,18 @@ export class PopUpDataService {
         this.distanceKm = response;
       }
     );
-    this.markers[index].setIcon('./assets/home-active.svg');
+    const marker = this.markers[index];
+    if (marker?.iconElement) {
+      marker.iconElement.src = './assets/home-active.svg';
+    }
   }
 
   allIconsToDefault(): void {
     for (let i = 0; i < this.SHOW_NUMBER_HOTELS; i++) {
-      this.markers[i].setIcon('./assets/home.svg');
+      const marker = this.markers[i];
+      if (marker?.iconElement) {
+        marker.iconElement.src = './assets/home.svg';
+      }
     }
   }
 
